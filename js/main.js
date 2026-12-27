@@ -51,7 +51,7 @@ const SITE = {
     email: 'ibrahimshaaban682@gmail.com',
   },
   // Link to your CV (a PDF in assets/ or a Google Drive link). Empty = the button stays hidden.
-  cvUrl: '',
+  cvUrl: 'assets/Ibrahim-Shaaban-CV.pdf',
   // Projects. Each one: title, category (the tabs are made from these), a video link
   // (youtube: a YouTube link, or video: a Behance player link), vertical (true for 9:16 reels),
   // thumb (a card image; YouTube links make their own), a short description, and an optional
