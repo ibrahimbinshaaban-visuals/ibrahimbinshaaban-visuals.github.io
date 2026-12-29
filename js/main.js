@@ -261,7 +261,7 @@ document.querySelectorAll('[data-open-reel]').forEach((b) => {
   b.addEventListener('click', () => player.open(SITE.showreelUrl));
 });
 
-// Projects: the section opens on one card per category (a small deck of its projects).
+// Projects: the section opens on one card per category, over its own blurred projects.
 // Picking a category shows only its projects, with the tabs above to switch between them.
 (() => {
   const topics = document.querySelector('.projects__topics');
@@ -363,7 +363,6 @@ document.querySelectorAll('[data-open-reel]').forEach((b) => {
       <button class="topic__btn" type="button">
         <span class="topic__shots">${inside.map((p) => `<img src="${thumb(p)}" alt="" loading="lazy" decoding="async">`).join('')}</span>
         <span class="topic__name">
-          <svg viewBox="0 0 196 122" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9dbcff" stop-opacity=".5"/><stop offset=".5" stop-color="#185DF1" stop-opacity=".5"/><stop offset="1" stop-color="#031130" stop-opacity=".72"/></linearGradient></defs><path d="M16 1H66c6 0 9 2 12 6l5 7c3 4 6 6 12 6h85a15 15 0 0 1 15 15v71a15 15 0 0 1-15 15H16A15 15 0 0 1 1 106V16A15 15 0 0 1 16 1Z" fill="url(#fg${i})" stroke="rgba(255,255,255,.45)"/></svg>
           ${icon(c)}<b>${c}</b>
           <small>View projects<i class="ri-arrow-right-line" aria-hidden="true"></i></small>
         </span>
