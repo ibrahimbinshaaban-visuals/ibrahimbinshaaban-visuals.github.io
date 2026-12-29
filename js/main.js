@@ -261,39 +261,21 @@ document.querySelectorAll('[data-open-reel]').forEach((b) => {
   b.addEventListener('click', () => player.open(SITE.showreelUrl));
 });
 
-// Projects: numbered cards built from SITE.projects, with a tab per category.
+// Projects: the section opens on one card per category (a small deck of its projects).
+// Picking a category shows only its projects, with the tabs above to switch between them.
 (() => {
+  const topics = document.querySelector('.projects__topics');
   const grid = document.querySelector('.projects__grid');
   const tabs = document.querySelector('.projects__tabs');
-  if (!grid || !SITE.projects?.length) return;
+  const hint = document.querySelector('.projects__hint');
+  if (!topics || !grid || !tabs || !SITE.projects?.length) return;
 
   const thumb = (p) => {
     if (p.thumb) return p.thumb;
     const id = ytId(p.youtube);
     return p.vertical ? `https://i.ytimg.com/vi/${id}/oar2.jpg` : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
   };
-
-  SITE.projects.forEach((p, i) => {
-    const li = document.createElement('li');
-    li.className = 'card fade';
-    li.dataset.category = p.category;
-    li.style.setProperty('--d', `${(i % 4) * 0.08}s`);
-    li.innerHTML = `
-      <button class="card__btn" type="button" aria-label="Play ${p.title}">
-        <img class="card__img" src="${thumb(p)}" alt="" loading="lazy" decoding="async">
-        <span class="card__num">${String(i + 1).padStart(2, '0')}</span>
-        <span class="card__play glass" aria-hidden="true"><i class="ri-play-fill"></i></span>
-        <span class="card__text">
-          <span class="card__cat">${p.category}</span>
-          <span class="card__title">${p.title}</span>
-        </span>
-      </button>`;
-    li.querySelector('button').addEventListener('click', () => player.open(p.video || p.youtube, p));
-    grid.appendChild(li);
-  });
-
-  // Tabs: one per category, in the order they first appear. No "All": until a category
-  // is picked, every card shows dimmed with a hint, and a dimmed card opens its own category.
+  const pad = (n) => String(n).padStart(2, '0');
   const icons = {
     'Clinics': 'ri-heart-pulse-line',
     'Real Estate': 'ri-building-2-line',
@@ -308,68 +290,97 @@ document.querySelectorAll('[data-open-reel]').forEach((b) => {
     'Content Creators': 'ri-user-star-line',
     'Graduation Events': 'ri-graduation-cap-line',
   };
-  const hint = document.querySelector('.projects__hint');
+  const icon = (c) => `<i class="${icons[c] || 'ri-film-line'}" aria-hidden="true"></i>`;
+  // Categories in the order they first appear in SITE.projects
+  const categories = [...new Set(SITE.projects.map((p) => p.category))];
+
+  // The project cards, numbered inside their own category
+  const count = {};
+  SITE.projects.forEach((p) => {
+    count[p.category] = (count[p.category] || 0) + 1;
+    const li = document.createElement('li');
+    li.className = 'card is-visible';
+    li.dataset.category = p.category;
+    li.innerHTML = `
+      <button class="card__btn" type="button" aria-label="Play ${p.title}">
+        <img class="card__img" src="${thumb(p)}" alt="" loading="lazy" decoding="async">
+        <span class="card__num">${pad(count[p.category])}</span>
+        <span class="card__play glass" aria-hidden="true"><i class="ri-play-fill"></i></span>
+        <span class="card__text"><span class="card__title">${p.title}</span></span>
+      </button>`;
+    li.querySelector('button').addEventListener('click', () => player.open(p.video || p.youtube, p));
+    grid.appendChild(li);
+  });
+
+  // Keep the start of the section in view when the content under it changes
+  const toTop = () => {
+    const y = (tabs.hidden ? topics : tabs).getBoundingClientRect().top;
+    if (y < 80 || y > innerHeight * 0.6) scrollTo({ top: y + scrollY - 110, behavior: 'smooth' });
+  };
+
   const pick = (c) => {
-    grid.classList.remove('is-dim');
-    if (hint) hint.classList.add('is-gone');
-    reset.hidden = false;
-    tabs.querySelectorAll('.projects__tab').forEach((t) => {
+    topics.hidden = true;
+    if (hint) hint.hidden = true;
+    grid.hidden = tabs.hidden = false;
+    tabs.querySelectorAll('[role="tab"]').forEach((t) => {
       const on = t.dataset.category === c;
       t.classList.toggle('is-active', on);
       t.setAttribute('aria-selected', on ? 'true' : 'false');
+      // On phones the tabs scroll sideways: bring the picked one into view
+      if (on) tabs.scrollTo({ left: t.offsetLeft - tabs.offsetLeft - 24, behavior: 'smooth' });
     });
     let n = 0;
     grid.querySelectorAll('.card').forEach((card) => {
-      const show = card.dataset.category === c;
-      card.hidden = !show;
-      if (!show) return;
-      // Number the cards 01, 02... inside the picked category
-      card.querySelector('.card__num').textContent = String(++n).padStart(2, '0');
+      card.hidden = card.dataset.category !== c;
+      if (card.hidden) return;
+      card.style.animationDelay = `${Math.min(n++, 7) * 0.06}s`;
       card.classList.remove('is-pop'); void card.offsetWidth; card.classList.add('is-pop');
     });
+    toTop();
   };
-  // "Show all": back to the starting look (every card dimmed, hint shown, no tab picked)
-  const reset = document.createElement('button');
-  reset.type = 'button';
-  reset.className = 'projects__tab projects__tab--reset';
-  reset.hidden = true;
-  reset.innerHTML = '<i class="ri-arrow-go-back-line" aria-hidden="true"></i>Show all';
-  reset.addEventListener('click', () => {
-    grid.classList.add('is-dim');
-    if (hint) hint.classList.remove('is-gone');
-    reset.hidden = true;
-    tabs.querySelectorAll('.projects__tab').forEach((t) => {
-      t.classList.remove('is-active');
-      if (t !== reset) t.setAttribute('aria-selected', 'false');
-    });
-    grid.querySelectorAll('.card').forEach((card, i) => {
-      card.hidden = false;
-      card.querySelector('.card__num').textContent = String(i + 1).padStart(2, '0');
-      card.classList.remove('is-pop'); void card.offsetWidth; card.classList.add('is-pop');
-    });
+
+  // Back to the categories
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'projects__tab projects__tab--reset';
+  back.setAttribute('aria-label', 'All categories');
+  back.innerHTML = '<i class="ri-arrow-left-line" aria-hidden="true"></i>All';
+  back.addEventListener('click', () => {
+    grid.hidden = tabs.hidden = true;
+    topics.hidden = false;
+    if (hint) hint.hidden = false;
+    toTop();
   });
-  grid.classList.add('is-dim');
-  // While dimmed, a click on a card opens its category instead of playing the video.
-  grid.addEventListener('click', (e) => {
-    if (!grid.classList.contains('is-dim')) return;
-    const card = e.target.closest('.card');
-    if (!card) return;
-    e.stopImmediatePropagation();
-    pick(card.dataset.category);
-  }, true);
-  [...new Set(SITE.projects.map((p) => p.category))].forEach((c) => {
+  tabs.appendChild(back);
+
+  categories.forEach((c, i) => {
+    // The first project is the face of the deck; up to two more show behind it
+    const [front, ...rest] = SITE.projects.filter((p) => p.category === c).slice(0, 3);
+    const li = document.createElement('li');
+    li.className = 'topic fade';
+    li.style.setProperty('--d', `${i * 0.08}s`);
+    li.innerHTML = `
+      <button class="topic__btn" type="button">
+        ${rest.reverse().map((p, k) => `<img class="topic__back topic__back--${rest.length - k}" src="${thumb(p)}" alt="" loading="lazy" decoding="async">`).join('')}
+        <span class="topic__face">
+          <img src="${thumb(front)}" alt="" loading="lazy" decoding="async">
+          <span class="topic__title">${c}</span>
+        </span>
+      </button>`;
+    li.querySelector('button').addEventListener('click', () => pick(c));
+    topics.appendChild(li);
+
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'projects__tab';
     b.dataset.category = c;
     b.setAttribute('role', 'tab');
     b.setAttribute('aria-selected', 'false');
-    b.innerHTML = `<i class="${icons[c] || 'ri-film-line'}" aria-hidden="true"></i>`;
+    b.innerHTML = icon(c);
     b.append(c);
     b.addEventListener('click', () => pick(c));
     tabs.appendChild(b);
   });
-  tabs.appendChild(reset);
 })();
 
 // Clients: a strip of logos that moves on its own. The list repeats to fill the strip,
