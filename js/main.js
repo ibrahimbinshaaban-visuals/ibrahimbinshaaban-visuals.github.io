@@ -67,6 +67,15 @@ const SITE = {
       breakdown: 'https://www.behance.net/gallery/258841185/Armadio-',
     },
     {
+      title: 'MY TRADE',
+      category: 'Content Creators',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/E9F2Tk7Jkv6/embed?api_key=behance1',
+      thumb: 'assets/img/projects/mytrade.jpg',
+      vertical: true,
+      desc: "An educational reel for Hossam Adawy and MY TRADE about reading the gold market before buying. It tells the story of a fortune won and lost, chapter by chapter: each one has its own place and light, many of its people and places were created with AI, and the motion draws every idea as it is spoken.",
+      breakdown: 'https://www.behance.net/gallery/260361537/MY-TRADE-',
+    },
+    {
       title: 'Dr Lama',
       category: 'Clinics',
       youtube: 'https://youtube.com/shorts/dgLxd3npF_Y',
@@ -75,12 +84,13 @@ const SITE = {
       breakdown: '',
     },
     {
-      title: 'Real Estate Project',
+      title: 'ETMAM E-13',
       category: 'Real Estate',
-      youtube: 'https://youtube.com/shorts/3YSLbzUjkLU',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/JjntmACm2eS/embed?api_key=behance1',
+      thumb: 'assets/img/projects/etmam.jpg',
       vertical: true,
-      desc: 'A real estate promo built on aerial shots of the project, with motion graphics that guide the eye to the building and everything around it.',
-      breakdown: '',
+      desc: "A real estate film for ETMAM's Al-Nahda E-13 in Jeddah. It opens on a promise, places the building on its real plot, then glass cards point to the roads, the waterfront and the park around it, walk through the apartment room by room, and land on the word that names each one.",
+      breakdown: 'https://www.behance.net/gallery/247159515/ETMAM',
     },
     {
       title: 'Mercedes-Benz',
