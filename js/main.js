@@ -354,17 +354,18 @@ document.querySelectorAll('[data-open-reel]').forEach((b) => {
   tabs.appendChild(back);
 
   categories.forEach((c, i) => {
-    // The first project is the face of the deck; up to two more show behind it
-    const [front, ...rest] = SITE.projects.filter((p) => p.category === c).slice(0, 3);
+    // Up to three of its projects sit blurred behind the name
+    const inside = SITE.projects.filter((p) => p.category === c).slice(0, 3);
     const li = document.createElement('li');
     li.className = 'topic fade';
     li.style.setProperty('--d', `${i * 0.08}s`);
     li.innerHTML = `
       <button class="topic__btn" type="button">
-        ${rest.reverse().map((p, k) => `<img class="topic__back topic__back--${rest.length - k}" src="${thumb(p)}" alt="" loading="lazy" decoding="async">`).join('')}
-        <span class="topic__face">
-          <img src="${thumb(front)}" alt="" loading="lazy" decoding="async">
-          <span class="topic__title">${c}</span>
+        <span class="topic__shots">${inside.map((p) => `<img src="${thumb(p)}" alt="" loading="lazy" decoding="async">`).join('')}</span>
+        <span class="topic__name">
+          <svg viewBox="0 0 196 122" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="fg${i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9dbcff" stop-opacity=".5"/><stop offset=".5" stop-color="#185DF1" stop-opacity=".5"/><stop offset="1" stop-color="#031130" stop-opacity=".72"/></linearGradient></defs><path d="M16 1H66c6 0 9 2 12 6l5 7c3 4 6 6 12 6h85a15 15 0 0 1 15 15v71a15 15 0 0 1-15 15H16A15 15 0 0 1 1 106V16A15 15 0 0 1 16 1Z" fill="url(#fg${i})" stroke="rgba(255,255,255,.45)"/></svg>
+          ${icon(c)}<b>${c}</b>
+          <small>View projects<i class="ri-arrow-right-line" aria-hidden="true"></i></small>
         </span>
       </button>`;
     li.querySelector('button').addEventListener('click', () => pick(c));
