@@ -146,12 +146,13 @@ const SITE = {
       breakdown: '',
     },
     {
-      title: 'F1 Edit',
+      title: 'Formula 1',
       category: 'Cars',
-      youtube: 'https://www.youtube.com/watch?v=MdqtB2eEGa4',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/EfNqtw_n9xe/embed?api_key=behance1',
+      thumb: 'assets/img/projects/f1.jpg',
       vertical: false,
-      desc: 'A Formula 1 edit where picture and sound move as one: every cut, hit and transition lands on the beat.',
-      breakdown: '',
+      desc: "A Formula 1 promo made as an editing practice. It opens on an old film reel, races up to today's cars, holds its breath under the start lights, then never lifts until the chequered flag.",
+      breakdown: 'https://www.behance.net/gallery/247161163/Formula-1',
     },
   ],
   // Clients shown in the moving strip. Each one: name, and a logo file (PNG with a clear
