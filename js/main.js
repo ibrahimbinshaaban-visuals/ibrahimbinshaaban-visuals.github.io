@@ -61,7 +61,7 @@ const SITE = {
       title: 'Armadio',
       category: 'Promos & Ads',
       video: 'https://www-ccv.adobe.io/v1/player/ccv/BuFWZItVL4R/embed?api_key=behance1',
-      thumb: 'assets/img/projects/armadio.jpg',
+      thumb: 'assets/img/projects/armadio.jpg?v=2',
       vertical: true,
       desc: "A vertical reel for Armadio's kitchen showroom in Dubai: raw clips of three kitchens turned into one continuous walk-through cut to the music, where every cut carries the camera's move into the next shot.",
       breakdown: 'https://www.behance.net/gallery/258841185/Armadio-',
