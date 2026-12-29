@@ -67,6 +67,15 @@ const SITE = {
       breakdown: 'https://www.behance.net/gallery/258841185/Armadio-',
     },
     {
+      title: 'Jalasat Furniture',
+      category: 'Promos & Ads',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/NbekCRz2IRR/embed?api_key=behance1',
+      thumb: 'assets/img/projects/jalasat.jpg',
+      vertical: false,
+      desc: "A brand film for Jalasat Furniture, a Saudi factory and showroom. It moves from above the city to the workshop, and follows each piece from a pencil drawing through wood, fabric and thread to its place in the room.",
+      breakdown: 'https://www.behance.net/gallery/247160801/Jalasat-Furniture',
+    },
+    {
       title: 'MY TRADE',
       category: 'Content Creators',
       video: 'https://www-ccv.adobe.io/v1/player/ccv/E9F2Tk7Jkv6/embed?api_key=behance1',
@@ -122,10 +131,11 @@ const SITE = {
     {
       title: 'Mercedes-Benz',
       category: 'Cars',
-      youtube: 'https://youtube.com/shorts/Qe9v36bxM1E',
-      vertical: true,
-      desc: 'A short car edit cut to the rhythm of the music, with sound design that gives every shot its weight.',
-      breakdown: '',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/8sxSEgnmGVn/embed?api_key=behance1',
+      thumb: 'assets/img/projects/mercedes.jpg',
+      vertical: false,
+      desc: "A car reel of a black Mercedes parked on a quiet street at sunset. The car never moves; the edit gives it speed, with shots that land on the music, light that carries one angle into the next, and a star that turns above the roof.",
+      breakdown: 'https://www.behance.net/gallery/247161771/Mercedes-C-Class',
     },
     {
       title: 'LAVU Eyewear',
