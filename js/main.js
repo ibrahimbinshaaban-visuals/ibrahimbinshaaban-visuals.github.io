@@ -135,9 +135,9 @@ const SITE = {
     {
       title: 'Mercedes-Benz',
       category: 'Cars',
-      video: 'https://www-ccv.adobe.io/v1/player/ccv/8sxSEgnmGVn/embed?api_key=behance1',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/BKkfQxC7wAy/embed?api_key=behance1',
       thumb: 'assets/img/projects/mercedes.jpg',
-      vertical: false,
+      vertical: true,
       desc: "A car reel of a black Mercedes parked on a quiet street at sunset. The car never moves; the edit gives it speed, with shots that land on the music, light that carries one angle into the next, and a star that turns above the roof.",
       breakdown: 'https://www.behance.net/gallery/247161771/Mercedes-C-Class',
     },
@@ -152,7 +152,7 @@ const SITE = {
     {
       title: 'Formula 1',
       category: 'Cars',
-      video: 'https://www-ccv.adobe.io/v1/player/ccv/EfNqtw_n9xe/embed?api_key=behance1',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/WLM3nvFNyrS/embed?api_key=behance1',
       thumb: 'assets/img/projects/f1.jpg',
       vertical: false,
       desc: "A Formula 1 promo made as an editing practice. It opens on an old film reel, races up to today's cars, holds its breath under the start lights, then never lifts until the chequered flag.",
