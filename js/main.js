@@ -50,6 +50,10 @@ const SITE = {
     whatsappMessage: "Hi Ibrahim, I saw your portfolio and I'd like to talk about a project.",
     email: 'ibrahimshaaban682@gmail.com',
   },
+  // Visitor counter: your GoatCounter code (the xxx in xxx.goatcounter.com). Empty = off.
+  // To see if someone opened the site, send them a link ending in ?ref=some-name; it shows
+  // in the counter as "link: some-name".
+  goatcounter: 'ibrahimshaaban',
   // Link to your CV (a PDF in assets/ or a Google Drive link). Empty = the button stays hidden.
   cvUrl: 'assets/Ibrahim-Shaaban-CV.pdf',
   // Projects. Each one: title, category (the tabs are made from these), a video link
@@ -227,6 +231,43 @@ const embedUrl = (url) => {
   return null;
 };
 
+// Visitor counter (GoatCounter, no cookies): page visits, personal ?ref= links, the projects
+// people play and the contact links they use. Never blocks the page if it fails to load.
+const track = (() => {
+  if (!SITE.goatcounter) return () => {};
+  const waiting = [];
+  let ready = false;
+  const send = (name) => window.goatcounter?.count?.({ path: name, title: name, event: true });
+  const ref = (new URLSearchParams(location.search).get('ref') || '').replace(/[^\p{L}\p{N}_-]/gu, '').slice(0, 40);
+
+  window.goatcounter = { ...window.goatcounter, no_onload: true };
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://gc.zgo.at/count.js';
+  s.dataset.goatcounter = `https://${SITE.goatcounter}.goatcounter.com/count`;
+  s.onload = () => {
+    window.goatcounter.count({ path: '/' });
+    if (ref) {
+      send(`link: ${ref}`);
+      // Drop the tag from the address, so a copied address is not counted as this person.
+      const u = new URL(location.href);
+      u.searchParams.delete('ref');
+      history.replaceState(null, '', u.pathname + u.search + u.hash);
+    }
+    ready = true;
+    waiting.splice(0).forEach(send);
+  };
+  document.head.append(s);
+
+  const track = (name) => { if (ready) send(name); else waiting.push(name); };
+  const links = { '[data-whatsapp]': 'contact: whatsapp', '[data-email]': 'contact: email', '[data-copy-email]': 'contact: copy email', '[data-cv]': 'cv' };
+  document.addEventListener('click', (e) => {
+    for (const [sel, name] of Object.entries(links)) if (e.target.closest(sel)) return track(name);
+    if (e.target.closest('.reel__link')) track(`behance: ${document.querySelector('.reel__title').textContent}`);
+  });
+  return track;
+})();
+
 const player = (() => {
   const modal = document.querySelector('.reel');
   if (!modal) return { open() {} };
@@ -237,6 +278,7 @@ const player = (() => {
   const open = (url, { vertical = false, title = '', category = '', desc = '', breakdown = '' } = {}) => {
     const src = embedUrl(url);
     if (!src) return;
+    track(title ? `play: ${title}` : 'play: showreel');
     lastFocus = document.activeElement;
     modal.classList.toggle('is-vertical', vertical);
     frame.innerHTML = `<iframe src="${src}" title="${title || 'Video'}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
