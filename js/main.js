@@ -142,6 +142,15 @@ const SITE = {
       breakdown: 'https://www.behance.net/gallery/247161771/Mercedes-C-Class',
     },
     {
+      title: 'BMW M4',
+      category: 'Cars',
+      video: 'https://www-ccv.adobe.io/v1/player/ccv/FKbLxHk875q/embed?api_key=behance1',
+      thumb: 'assets/img/projects/bmw.jpg',
+      vertical: true,
+      desc: "A car reel of an amber BMW M4 on a rooftop above the city. The car steps out of its own frame in the opening shot, and from there every shot has a trick of its own: a ring of light, lightning around the wheel, and an emblem that flies in and lands on the hood.",
+      breakdown: 'https://www.behance.net/gallery/231173515/BMW-M4',
+    },
+    {
       title: 'LAVU Eyewear',
       category: 'Promos & Ads',
       youtube: 'https://youtube.com/shorts/PGVic4EDRPU',
